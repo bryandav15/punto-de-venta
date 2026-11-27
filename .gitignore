@@ -6,3 +6,5 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 .DS_Store
 Thumbs.db
+
+~$*.docx
