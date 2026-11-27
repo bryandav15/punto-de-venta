@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo Admin - Cocina Oriental</title>
+  <link rel="stylesheet" href="css/admin_dashboard.css">
+  <style>
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <button class="logout-btn" onclick="logout()">⟲ SALIR</button>
+    <div class="admin-actions">
+      <button class="manage-btn" onclick="manageProfiles()">ADMINISTRAR PERFILES</button>
+      <button class="create-btn" onclick="createProfile()">CREAR PERFIL</button>
+      <button class="add-btn" onclick="addDish()">AGREGAR PLATILLO</button>
+    </div>
+    </div>
+
+    <!-- LOGO Y TÍTULO -->
+    <div class="logo-section">
+      <div class="logo">🏪</div>
+      <h1 class="title">MODO ADMIN - DISPONIBILIDAD</h1>
+    </div>
+
+    <!-- FONDO TEXTO -->
+
+
+    <!-- SECCIONES -->
+    <div class="sections" id="productSections">
+      <!-- Se llenarán dinámicamente desde JS -->
+      <div class="loading">Cargando productos...</div>
+    </div>
+  </div>
+
+  <script src="routes.js"></script>
+  <script type="module" src="src/scripts/admin_dashboard.js"></script>
+</body>
+</html>

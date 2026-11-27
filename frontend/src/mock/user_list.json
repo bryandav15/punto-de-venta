@@ -1,0 +1,30 @@
+{
+   "success": true,
+   "message": null,
+   "data": [
+    {
+      "id": 1,
+      "name": "Carlos",
+      "user": "carlos123",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Ana",
+      "user": "ana456",
+      "status": "inactive"
+    },
+    {
+      "id": 3,
+      "name": "Luis",
+      "user": "luis789",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "name": "Maria",
+      "user": "maria321",
+      "status": "inactive"
+    }
+   ]
+ }

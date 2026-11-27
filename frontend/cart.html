@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Cocina Oriental</title>
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <div class="cart-icon">🛒</div>
+            </div>
+            <button class="edit-order-btn" onclick="window.location.href='index.html'">EDITAR PEDIDO</button>
+        </div>
+
+        <!-- Cart Section -->
+        <div class="cart-section">
+            <div class="cart-header">
+                <div class="cart-icon-large">🛒</div>
+                <h1 class="cart-title">CARRITO</h1>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+                <!-- Los items se cargarán dinámicamente -->
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Envío:</span>
+                    <span id="shipping">$30</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <span id="total">$0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="order-btn" onclick="window.location.href='delivery.html'">
+                    <span class="btn-icon">🏠</span>
+                    Pedir a domicilio
+                </button>
+                <button class="pickup-btn" onclick="window.location.href='pickup.html'">
+                    <span class="btn-icon">🏪</span>
+                    Recoger en tienda
+                </button>
+            </div>
+        </div>
+
+        <!-- Background Elements -->
+
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Procesando pedido...</p>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h2>¡Pedido Confirmado!</h2>
+            <p id="orderMessage">Tu pedido ha sido procesado exitosamente.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" onclick="newOrder()">Nuevo Pedido</button>
+                <button class="modal-btn secondary" onclick="trackOrder()">Seguir Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="routes.js"></script>
+    <script type="module" src="src/scripts/cart.js"></script>
+</body>
+</html>

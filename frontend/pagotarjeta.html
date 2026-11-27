@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago con Tarjeta - Cocina Oriental</title>
+  <link rel="stylesheet" href="css/pagotarjeta.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <div class="card-icon">💳</div>
+      </div>
+      <button class="edit-order-btn" onclick="goToCart()">VER CARRITO</button>
+    </div>
+
+    <!-- Sección Pago -->
+    <div class="payment-section">
+      <div class="payment-header">
+        <div class="payment-icon-large">💳</div>
+        <h1 class="payment-title">PAGO CON TARJETA</h1>
+        <p style="color: #666; margin-top: 10px; font-size: 14px;">Serás redirigido a MercadoPago para completar tu pago de forma segura</p>
+      </div>
+
+      <div class="order-summary" id="orderSummary" style="background: #f8f9fa; border-radius: 15px; padding: 20px; margin: 20px 0;">
+        <h3 style="margin-bottom: 15px; color: #333;">📋 Resumen de tu pedido</h3>
+        <div id="summaryItems"></div>
+        <div style="border-top: 2px solid #ddd; margin-top: 15px; padding-top: 15px;">
+          <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #333;">
+            <span>Total:</span>
+            <span id="totalAmount">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #e3f2fd; border-radius: 10px; padding: 15px; margin: 20px 0; border-left: 4px solid #2196F3;">
+        <p style="margin: 0; color: #1976d2; font-size: 14px;">
+          🔒 <strong>Pago seguro</strong><br>
+          Tus datos de tarjeta serán procesados directamente por MercadoPago con encriptación SSL.
+        </p>
+      </div>
+
+      <form class="payment-form" id="cardForm">
+        <button type="submit" class="pay-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-size: 18px; padding: 18px;">
+          🔐 PROCEDER AL PAGO SEGURO
+        </button>
+      </form>
+    </div>
+
+    <!-- Fondo -->
+
+  </div>
+
+  <!-- Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <p>Redirigiendo a MercadoPago...</p>
+  </div>
+
+
+  <script src="routes.js"></script>
+  <script type="module" src="src/scripts/pagotarjeta.js"></script>
+</body>
+</html>

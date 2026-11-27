@@ -1,0 +1,395 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+  width: 90%;
+  max-width: 500px;
+  background: #1f1f1f;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* ===== FORMULARIO ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  text-align: left;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+input {
+  padding: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ff6b35;
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.4);
+}
+
+/* ===== PASSWORD WRAPPER CON OJO ===== */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #ff6b35;
+}
+
+/* ===== BOTÓN LOGIN ===== */
+.login-btn {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.5);
+}
+
+/* ===== FONDO TEXTO ===== */
+.background-text {
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  text-align: right;
+  font-size: 40px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.05);
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+/* ===== NOTIFICACIÓN ===== */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  color: white;
+  animation: fadeIn 0.3s ease;
+  z-index: 2000;
+}
+
+.notification.error {
+  background: #f44336;
+}
+
+.notification.success {
+  background: #4CAF50;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ENLACES ===== */
+.forgot-password, .back-link {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.forgot-password a, .back-link a {
+  color: #f7931e;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-password a:hover, .back-link a:hover {
+  color: #ff6b35;
+}
+
+/* ===== SUBTÍTULOS ===== */
+.subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 15px;
+}
+
+/* ===== TABLA DE ADMINISTRADORES ===== */
+#adminTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#adminTable thead {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+}
+
+#adminTable thead th {
+  padding: 15px 10px;
+  text-align: left;
+  font-weight: bold;
+  font-size: 13px;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#adminTable tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease;
+}
+
+#adminTable tbody tr:hover {
+  background: rgba(255, 107, 53, 0.1);
+}
+
+#adminTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+#adminTable tbody td {
+  padding: 12px 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  vertical-align: middle;
+}
+
+#adminTable tbody td:first-child {
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+/* Botón de eliminar */
+.delete-btn {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+}
+
+/* Contenedor más ancho para tabla */
+.container.wide {
+  max-width: 1200px;
+  width: 95%;
+}
+
+/* Responsive para tabla */
+@media (max-width: 768px) {
+  #adminTable {
+    font-size: 11px;
+  }
+
+  #adminTable thead th,
+  #adminTable tbody td {
+    padding: 8px 5px;
+  }
+
+  .delete-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* ===== ENLACE OLVIDASTE CONTRASEÑA ===== */
+.forgot-password {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.forgot-password a {
+  color: #ff6b35;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.forgot-password a:hover {
+  color: #f7931e;
+  text-decoration: underline;
+}
+
+/* ===== BOTÓN VOLVER ===== */
+.back-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 14px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ff6b35;
+  color: #ff6b35;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 450px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.3s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+  color: #ff6b35;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  color: rgba(255, 255, 255, 0.6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+  color: #ff6b35;
+  transform: rotate(90deg);
+}
+
+.modal-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.5);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* hide bg text */
+.bg-elements, .background-text { display: none !important; }

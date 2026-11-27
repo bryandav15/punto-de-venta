@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocina Oriental - Pedidos</title>
+    <link rel="stylesheet" href="css/indexcss.css">
+    <style>
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="user-btn" onclick="window.location.href='admin_login.html'">👤</button>
+                <div class="info-icon" id="infoIcon">ⓘ</div>
+            </div>
+            <button class="complete-order-btn">COMPLETAR PEDIDO</button>
+        </div>
+
+        <!-- Modal de Video Informativo -->
+        <div id="videoModal" class="video-modal-overlay">
+            <div class="video-modal-content">
+                <button class="video-modal-close" id="videoModalClose">&times;</button>
+                <video id="infoVideo" loop controls playsinline>
+                    <source src="video.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+        </div>
+
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo">🏪</div>
+            <h1 class="title">REALIZA TU PEDIDO</h1>
+        </div>
+
+        <!-- Background Elements -->
+
+
+        <!-- Sections -->
+        <div class="sections" id="productSections">
+            <!-- Se cargarán dinámicamente desde la BD -->
+            <div class="loading">Cargando productos...</div>
+        </div>
+    </div>
+
+    <script src="routes.js"></script>
+    <script type="module" src="src/scripts/scripthtml.js"></script>
+    <script>
+        const infoIcon   = document.getElementById('infoIcon');
+        const videoModal = document.getElementById('videoModal');
+        const modalClose = document.getElementById('videoModalClose');
+        const infoVideo  = document.getElementById('infoVideo');
+
+        // Abrir modal al dar clic en ⓘ
+        infoIcon.addEventListener('click', () => {
+            videoModal.classList.add('active');
+            infoVideo.play();
+        });
+
+        // Cerrar con el botón X
+        modalClose.addEventListener('click', closeModal);
+
+        // Cerrar al dar clic fuera del contenido
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) closeModal();
+        });
+
+        function closeModal() {
+            videoModal.classList.remove('active');
+            infoVideo.pause();
+            infoVideo.currentTime = 0;
+        }
+    </script>
+</body>
+</html>

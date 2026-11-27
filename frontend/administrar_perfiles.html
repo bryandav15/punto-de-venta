@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Perfiles - Tao Fu</title>
+  <link rel="stylesheet" href="css/admin_login.css">
+</head>
+<body>
+  <div class="container wide">
+    <div class="login-box">
+      <h1>ADMINISTRACIÓN DE PERFILES</h1>
+      <div style="overflow-x: auto; width: 100%;">
+      <table id="adminTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Apellidos</th><th>Correo</th><th>Fecha de creación</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      </div>
+      <p class="back-link"><a href="#" id="backToDashboard">Volver al panel</a></p>
+    </div>
+  </div>
+
+  <script src="routes.js"></script>
+  <script type="module" src="src/scripts/administar_perfiles.js"></script>
+</body>
+</html>

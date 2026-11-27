@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar Platillo - Tao Fu Cocina Oriental</title>
+  <link rel="stylesheet" href="css/platillos_form.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+    <button class="back-btn" onclick="window.location.href='admin_dashboard.html'">← Volver al panel</button>
+    <h1>EDITAR PLATILLO</h1>
+  </header>
+
+  <!-- Formulario -->
+  <main class="form-section">
+    <form id="editDishForm" class="form-card">
+      <div class="form-group">
+        <label for="dishName">Nombre del platillo:</label>
+        <input type="text" id="dishName" required />
+      </div>
+
+      <div class="form-group">
+        <label for="dishDescription">Descripción del platillo:</label>
+        <textarea id="dishDescription" rows="4" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dishPrice">Precio en pesos ($):</label>
+          <input type="number" id="dishPrice" min="0" required />
+        </div>
+
+        <div class="form-group">
+          <label for="dishImage">Actualizar imagen:</label>
+          <input type="file" id="dishImage" accept="image/*" />
+          <img id="previewImage" class="preview" src="" alt="Vista previa" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dishCategory">Categoría:</label>
+        <select id="dishCategory" required>
+          <option value="">Seleccionar categoría</option>
+          <option value="Promociones">Promociones</option>
+          <option value="Rollos">Rollos 🍣</option>
+          <option value="Bebidas">Bebidas 🥤</option>
+          <option value="Adicionales">Adicionales 🍘</option>
+          <option value="Postres">Postres 🍮</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">ACTUALIZAR PLATILLO</button>
+    </form>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Actualizando platillo...</p>
+  </div>
+
+  <script src="routes.js"></script>
+  <script type="module" src="src/scripts/editar_platillo.js?v=1774334622"></script>
+</body>
+</html>

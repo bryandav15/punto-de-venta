@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Perfil - Tao Fu</title>
+  <link rel="stylesheet" href="css/crear_perfil.css">
+</head>
+<body>
+  <header class="main-header">
+    <h1>CREAR PERFIL</h1>
+  </header>
+
+  <main class="form-section">
+    <form id="createProfileForm" class="form-card">
+      <div class="form-group">
+        <label>Nombre(s) <span class="required">*</span></label>
+        <input type="text" id="firstName" required>
+      </div>
+
+      <div class="form-group">
+        <label>Apellido(s) <span class="required">*</span></label>
+        <input type="text" id="lastName" required>
+      </div>
+
+      <div class="form-group">
+        <label>Correo electrónico <span class="required">*</span></label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Confirmar correo electrónico <span class="required">*</span></label>
+        <input type="email" id="confirmEmail" required>
+      </div>
+
+      <div class="form-group">
+        <label>Número de teléfono <span class="required">*</span></label>
+        <input type="tel" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña <span class="required">*</span></label>
+        <input type="password" id="password" minlength="4" required>
+      </div>
+
+      <div class="form-group">
+        <label>Confirmar contraseña <span class="required">*</span></label>
+        <input type="password" id="confirmPassword" minlength="4" required>
+      </div>
+
+      <button type="submit" class="submit-btn">REGISTRARME</button>
+      <p class="back-link"><a href="#" id="backToDashboard">Regresar al panel</a></p>
+    </form>
+
+
+  </main>
+
+  <script src="routes.js"></script>
+  <script src="src/scripts/crear_perfil.js"></script>
+</body>
+</html>
